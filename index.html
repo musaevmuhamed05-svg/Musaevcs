@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meridian Visa — Визовый центр и миграционное агентство</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Верхняя информационная панель (скрыта на мобильных) -->
+  <div class="mv-topbar py-2 d-none d-lg-block">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-4">
+        <span><i class="bi bi-geo-alt-fill text-warning me-1"></i> Москва, ул. Тверская-Ямская, 24, оф. 408</span>
+        <span><i class="bi bi-clock me-1"></i> Пн–Сб: 09:30 – 20:00</span>
+      </div>
+      <div class="d-flex align-items-center gap-4">
+        <a href="mailto:info@meridian-visa.ru"><i class="bi bi-envelope me-1"></i> info@meridian-visa.ru</a>
+        <a href="tel:+74951234567" class="fw-semibold"><i class="bi bi-telephone-fill me-1"></i> +7 (495) 123-45-67</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Навигация (Navbar) -->
+  <nav class="navbar navbar-expand-lg sticky-top mv-navbar">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="mv-brand-mark"><i class="bi bi-compass"></i></span>
+        <span>Meridian <span class="fw-normal text-secondary">Visa</span></span>
+      </a>
+
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Открыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="index.html">Главная</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="countries.html" id="countriesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Страны и визы
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="countriesDropdown">
+              <li><a class="dropdown-item fw-semibold" href="countries.html"><i class="bi bi-globe2 me-2 text-primary"></i>Все направления</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="countries.html#schengen">Шенгенская зона</a></li>
+              <li><a class="dropdown-item" href="countries.html#usa-canada">США и Канада</a></li>
+              <li><a class="dropdown-item" href="countries.html#uk">Великобритания</a></li>
+              <li><a class="dropdown-item" href="countries.html#asia">ОАЭ и Азия</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="documents.html">Документы</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="calculator.html">Калькулятор сроков</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contacts.html">Контакты</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn btn-mv-gold btn-sm px-3 py-2" data-bs-toggle="modal" data-bs-target="#consultationModal">
+            <i class="bi bi-calendar2-check me-1"></i> Консультация
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Главный слайдер (Bootstrap Carousel) -->
+  <section aria-label="Главные направления">
+    <div id="heroCarousel" class="carousel slide mv-hero-carousel" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Слайд 1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Слайд 2"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Слайд 3"></button>
+      </div>
+
+      <div class="carousel-inner">
+        <!-- Слайд 1 -->
+        <div class="carousel-item active mv-slide-1 py-5">
+          <div class="container py-lg-4">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-7">
+                <span class="badge rounded-pill mv-hero-badge px-3 py-2 mb-3">
+                  <i class="bi bi-shield-check me-1"></i> Одобрение 98,4% кейсов в 2026 году
+                </span>
+                <h1 class="display-5 fw-bold mb-3">Шенгенские, деловые и учебные визы под ключ</h1>
+                <p class="lead text-white-50 mb-4">
+                  Берём на себя аудит досье, запись в визовый центр, переводы, страховки и сопровождение до получения паспорта с визой.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                  <a href="calculator.html" class="btn btn-mv-gold btn-lg">
+                    <i class="bi bi-calculator me-2"></i>Рассчитать сроки
+                  </a>
+                  <a href="countries.html" class="btn btn-outline-light btn-lg">
+                    Выбрать страну
+                  </a>
+                </div>
+              </div>
+              <div class="col-lg-5 d-none d-lg-block">
+                <div class="mv-hero-card-visual">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="text-white-50 small text-uppercase fw-semibold">Актуальная статистика</span>
+                    <span class="badge bg-success bg-opacity-75">Приём открыт</span>
+                  </div>
+                  <h5 class="fw-bold mb-3">Популярные запросы недели</h5>
+                  <ul class="list-unstyled mb-0 d-grid gap-2">
+                    <li class="d-flex justify-content-between border-bottom border-white border-opacity-10 pb-2">
+                      <span><i class="bi bi-check-circle-fill text-warning me-2"></i>Франция (мультивиза C)</span>
+                      <span class="fw-semibold">от 14 дн.</span>
+                    </li>
+                    <li class="d-flex justify-content-between border-bottom border-white border-opacity-10 pb-2">
+                      <span><i class="bi bi-check-circle-fill text-warning me-2"></i>Италия и Испания</span>
+                      <span class="fw-semibold">от 18 дн.</span>
+                    </li>
+                    <li class="d-flex justify-content-between pt-1">
+                      <span><i class="bi bi-check-circle-fill text-warning me-2"></i>США B1/B2 (запись за рубежом)</span>
+                      <span class="fw-semibold">от 21 дн.</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Слайд 2 -->
+        <div class="carousel-item mv-slide-2 py-5">
+          <div class="container py-lg-4">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-7">
+                <span class="badge rounded-pill mv-hero-badge px-3 py-2 mb-3">
+                  <i class="bi bi-building-check me-1"></i> Миграционные программы и ВНЖ
+                </span>
+                <h2 class="display-5 fw-bold mb-3">ВНЖ Европы, Digital Nomad и релокация бизнеса</h2>
+                <p class="lead text-white-50 mb-4">
+                  Юридическое сопровождение программ цифровых кочевников в Испании и Португалии, рабочих виз в Германию и Blue Card.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                  <a href="documents.html" class="btn btn-mv-gold btn-lg">
+                    <i class="bi bi-file-earmark-check me-2"></i>Список документов
+                  </a>
+                  <button type="button" class="btn btn-outline-light btn-lg" data-bs-toggle="modal" data-bs-target="#consultationModal">
+                    Разбор ситуации
+                  </button>
+                </div>
+              </div>
+              <div class="col-lg-5 d-none d-lg-block">
+                <div class="mv-hero-card-visual">
+                  <h5 class="fw-bold mb-3">Ключевые направления ВНЖ</h5>
+                  <div class="d-grid gap-2">
+                    <div class="p-2 rounded bg-white bg-opacity-10 d-flex justify-content-between">
+                      <span>Испания — Digital Nomad</span>
+                      <span class="badge text-bg-warning">до 3 лет</span>
+                    </div>
+                    <div class="p-2 rounded bg-white bg-opacity-10 d-flex justify-content-between">
+                      <span>Германия — Chancenkarte</span>
+                      <span class="badge text-bg-info">12 мес.</span>
+                    </div>
+                    <div class="p-2 rounded bg-white bg-opacity-10 d-flex justify-content-between">
+                      <span>Франция — Passeport Talent</span>
+                      <span class="badge text-bg-light">до 4 лет</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Слайд 3 -->
+        <div class="carousel-item mv-slide-3 py-5">
+          <div class="container py-lg-4">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-7">
+                <span class="badge rounded-pill mv-hero-badge px-3 py-2 mb-3">
+                  <i class="bi bi-translate me-1"></i> Апостиль и нотариальный перевод
+                </span>
+                <h2 class="display-5 fw-bold mb-3">Безупречный пакет документов без возвратов</h2>
+                <p class="lead text-white-50 mb-4">
+                  Переводим справки, выписки и свидетельства на 18 языков, проверяем анкеты DS-160 и Schengen по чек-листам консульств.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                  <a href="documents.html" class="btn btn-mv-gold btn-lg">
+                    Проверить документы
+                  </a>
+                  <a href="contacts.html" class="btn btn-outline-light btn-lg">
+                    Офисы и запись
+                  </a>
+                </div>
+              </div>
+              <div class="col-lg-5 d-none d-lg-block">
+                <div class="mv-hero-card-visual">
+                  <h5 class="fw-bold mb-2">Многоступенчатая проверка</h5>
+                  <p class="small text-white-50 mb-3">Каждое досье проходит аудит визового специалиста и миграционного юриста до подачи.</p>
+                  <div class="d-flex gap-2 flex-wrap">
+                    <span class="badge bg-light text-dark">Анкета DS-160</span>
+                    <span class="badge bg-light text-dark">Перевод документов</span>
+                    <span class="badge bg-light text-dark">Апостиль</span>
+                    <span class="badge bg-light text-dark">Страховка 30 000 €</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev" aria-label="Предыдущий слайд">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next" aria-label="Следующий слайд">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Показатели доверия -->
+  <section class="py-4 bg-white border-bottom">
+    <div class="container">
+      <div class="row row-cols-2 row-cols-md-4 g-3 text-center">
+        <div class="col">
+          <div class="p-2">
+            <div class="fs-2 fw-bold text-primary">12+</div>
+            <div class="small text-muted">лет в визовом консалтинге</div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="p-2">
+            <div class="fs-2 fw-bold text-primary">98,4%</div>
+            <div class="small text-muted">одобренных заявлений</div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="p-2">
+            <div class="fs-2 fw-bold text-primary">45+</div>
+            <div class="small text-muted">доступных стран мира</div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="p-2">
+            <div class="fs-2 fw-bold text-primary">18 500+</div>
+            <div class="small text-muted">выданных виз и ВНЖ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Популярные направления -->
+  <section class="py-5">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+        <div>
+          <span class="badge badge-mv-gold rounded-pill px-3 py-2 mb-2">Визовые направления</span>
+          <h2 class="fw-bold mb-1">Популярные страны для оформления</h2>
+          <p class="text-muted mb-0">Актуальные сроки записи и рассмотрения на текущий сезон</p>
+        </div>
+        <a href="countries.html" class="btn btn-mv-outline">
+          Все страны и тарифы <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+      </div>
+
+      <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+        <!-- Карточка 1 -->
+        <div class="col">
+          <div class="card mv-card h-100">
+            <div class="card-body p-4 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="mv-flag-pill flag-fr">FR</span>
+                  <div>
+                    <h5 class="card-title fw-bold mb-0">Франция</h5>
+                    <small class="text-muted">Шенген C и Visiteur D</small>
+                  </div>
+                </div>
+                <span class="badge badge-mv-gold">Высокий шанс</span>
+              </div>
+              <p class="card-text text-muted small">
+                Стабильная выдача мультивиз при хорошей визовой истории. Запись в ВЦ VFS Global.
+              </p>
+              <ul class="list-unstyled small mb-4 d-grid gap-1">
+                <li><i class="bi bi-clock text-primary me-2"></i>Срок: <strong>14–22 раб. дня</strong></li>
+                <li><i class="bi bi-cash-coin text-primary me-2"></i>Услуги агентства: <strong>от 9 500 ₽</strong></li>
+              </ul>
+              <div class="mt-auto d-flex gap-2">
+                <a href="countries.html#schengen" class="btn btn-mv-primary btn-sm flex-grow-1">Подробнее</a>
+                <a href="calculator.html" class="btn btn-outline-secondary btn-sm">Сроки</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Карточка 2 -->
+        <div class="col">
+          <div class="card mv-card h-100">
+            <div class="card-body p-4 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="mv-flag-pill flag-it">IT</span>
+                  <div>
+                    <h5 class="card-title fw-bold mb-0">Италия</h5>
+                    <small class="text-muted">Туризм, бизнес, учёба</small>
+                  </div>
+                </div>
+                <span class="badge badge-mv-navy">Хит сезона</span>
+              </div>
+              <p class="card-text text-muted small">
+                Оформление через ВЦ Almaviva и VMS. Помогаем с маршрутным листом и финансовыми гарантиями.
+              </p>
+              <ul class="list-unstyled small mb-4 d-grid gap-1">
+                <li><i class="bi bi-clock text-primary me-2"></i>Срок: <strong>18–30 раб. дней</strong></li>
+                <li><i class="bi bi-cash-coin text-primary me-2"></i>Услуги агентства: <strong>от 9 900 ₽</strong></li>
+              </ul>
+              <div class="mt-auto d-flex gap-2">
+                <a href="countries.html#schengen" class="btn btn-mv-primary btn-sm flex-grow-1">Подробнее</a>
+                <a href="calculator.html" class="btn btn-outline-secondary btn-sm">Сроки</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Карточка 3 -->
+        <div class="col">
+          <div class="card mv-card h-100">
+            <div class="card-body p-4 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="mv-flag-pill flag-us">US</span>
+                  <div>
+                    <h5 class="card-title fw-bold mb-0">США</h5>
+                    <small class="text-muted">B1/B2, F-1, O-1, L-1</small>
+                  </div>
+                </div>
+                <span class="badge text-bg-success bg-opacity-10 text-success border border-success border-opacity-25">Собеседование</span>
+              </div>
+              <p class="card-text text-muted small">
+                Заполнение DS-160, подбор страны собеседования (Казахстан, Сербия, Армения) и тренинг с экспертом.
+              </p>
+              <ul class="list-unstyled small mb-4 d-grid gap-1">
+                <li><i class="bi bi-clock text-primary me-2"></i>Срок: <strong>20–45 раб. дней</strong></li>
+                <li><i class="bi bi-cash-coin text-primary me-2"></i>Услуги агентства: <strong>от 19 000 ₽</strong></li>
+              </ul>
+              <div class="mt-auto d-flex gap-2">
+                <a href="countries.html#usa-canada" class="btn btn-mv-primary btn-sm flex-grow-1">Подробнее</a>
+                <a href="calculator.html" class="btn btn-outline-secondary btn-sm">Сроки</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Карточка 4 -->
+        <div class="col">
+          <div class="card mv-card h-100">
+            <div class="card-body p-4 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="mv-flag-pill flag-uk">UK</span>
+                  <div>
+                    <h5 class="card-title fw-bold mb-0">Великобритания</h5>
+                    <small class="text-muted">Standard Visitor, Student</small>
+                  </div>
+                </div>
+                <span class="badge badge-mv-navy">На 6 мес – 10 лет</span>
+              </div>
+              <p class="card-text text-muted small">
+                Полная подготовка финансовых документов, сертифицированный перевод и загрузка сканов в TLScontact.
+              </p>
+              <ul class="list-unstyled small mb-4 d-grid gap-1">
+                <li><i class="bi bi-clock text-primary me-2"></i>Срок: <strong>21–30 раб. дней</strong></li>
+                <li><i class="bi bi-cash-coin text-primary me-2"></i>Услуги агентства: <strong>от 16 500 ₽</strong></li>
+              </ul>
+              <div class="mt-auto d-flex gap-2">
+                <a href="countries.html#uk" class="btn btn-mv-primary btn-sm flex-grow-1">Подробнее</a>
+                <a href="calculator.html" class="btn btn-outline-secondary btn-sm">Сроки</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Карточка 5 -->
+        <div class="col">
+          <div class="card mv-card h-100">
+            <div class="card-body p-4 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="mv-flag-pill flag-es">ES</span>
+                  <div>
+                    <h5 class="card-title fw-bold mb-0">Испания</h5>
+                    <small class="text-muted">Шенген C и Digital Nomad</small>
+                  </div>
+                </div>
+                <span class="badge badge-mv-gold">ВНЖ за 20 дней</span>
+              </div>
+              <p class="card-text text-muted small">
+                Туристические визы через BLS и оформление ВНЖ удалённого специалиста с правом работы.
+              </p>
+              <ul class="list-unstyled small mb-4 d-grid gap-1">
+                <li><i class="bi bi-clock text-primary me-2"></i>Срок: <strong>15–25 раб. дней</strong></li>
+                <li><i class="bi bi-cash-coin text-primary me-2"></i>Услуги агентства: <strong>от 9 500 ₽</strong></li>
+              </ul>
+              <div class="mt-auto d-flex gap-2">
+                <a href="countries.html#schengen" class="btn btn-mv-primary btn-sm flex-grow-1">Подробнее</a>
+                <a href="calculator.html" class="btn btn-outline-secondary btn-sm">Сроки</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Карточка 6 -->
+        <div class="col">
+          <div class="card mv-card h-100">
+            <div class="card-body p-4 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="mv-flag-pill flag-ca">CA</span>
+                  <div>
+                    <h5 class="card-title fw-bold mb-0">Канада</h5>
+                    <small class="text-muted">Visitor Visa, Study, PR</small>
+                  </div>
+                </div>
+                <span class="badge badge-mv-navy">Онлайн-подача</span>
+              </div>
+              <p class="card-text text-muted small">
+                Подача в портале IRCC, составление убедительного мотивационного письма и запись на биометрию.
+              </p>
+              <ul class="list-unstyled small mb-4 d-grid gap-1">
+                <li><i class="bi bi-clock text-primary me-2"></i>Срок: <strong>30–50 раб. дней</strong></li>
+                <li><i class="bi bi-cash-coin text-primary me-2"></i>Услуги агентства: <strong>от 18 000 ₽</strong></li>
+              </ul>
+              <div class="mt-auto d-flex gap-2">
+                <a href="countries.html#usa-canada" class="btn btn-mv-primary btn-sm flex-grow-1">Подробнее</a>
+                <a href="calculator.html" class="btn btn-outline-secondary btn-sm">Сроки</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Этапы работы -->
+  <section class="py-5 mv-section-light">
+    <div class="container">
+      <div class="text-center max-w-700 mx-auto mb-5">
+        <span class="badge badge-mv-navy rounded-pill px-3 py-2 mb-2">Прозрачный процесс</span>
+        <h2 class="fw-bold">Как проходит оформление визы</h2>
+        <p class="text-muted mb-0">Чёткий план от первичной оценки шансов до получения загранпаспорта</p>
+      </div>
+
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        <div class="col">
+          <div class="mv-card-static p-4 h-100">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="mv-step-num">1</span>
+              <i class="bi bi-chat-dots fs-4 text-muted"></i>
+            </div>
+            <h5 class="fw-bold">Аудит и договор</h5>
+            <p class="small text-muted mb-0">Анализируем визовую историю, цели поездки и подбираем оптимальную страну подачи.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="mv-card-static p-4 h-100">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="mv-step-num">2</span>
+              <i class="bi bi-folder-check fs-4 text-muted"></i>
+            </div>
+            <h5 class="fw-bold">Сбор и перевод</h5>
+            <p class="small text-muted mb-0">Проверяем справки, заполняем анкету, оформляем страховку и переводим документы.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="mv-card-static p-4 h-100">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="mv-step-num">3</span>
+              <i class="bi bi-fingerprint fs-4 text-muted"></i>
+            </div>
+            <h5 class="fw-bold">Запись и биометрия</h5>
+            <p class="small text-muted mb-0">Бронируем удобный слот в визовом центре или консульстве и готовим к собеседованию.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="mv-card-static p-4 h-100">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="mv-step-num">4</span>
+              <i class="bi bi-passport fs-4 text-muted"></i>
+            </div>
+            <h5 class="fw-bold">Получение визы</h5>
+            <p class="small text-muted mb-0">Отслеживаем статус заявки и организуем выдачу паспорта в офисе или курьером.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Вопросы и ответы (Bootstrap Accordion) + Форма -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-7">
+          <span class="badge badge-mv-gold rounded-pill px-3 py-2 mb-2">Частые вопросы</span>
+          <h2 class="fw-bold mb-4">Ответы визовых экспертов</h2>
+
+          <div class="accordion mv-accordion" id="homeFaqAccordion">
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
+                  За сколько времени до поездки лучше подавать документы?
+                </button>
+              </h3>
+              <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#homeFaqAccordion">
+                <div class="accordion-body text-muted">
+                  Для Шенгенской зоны рекомендуем начинать оформление за 4–6 недель до вылета, а для Великобритании, США и Канады — за 2–3 месяца с учётом записи на биометрию или собеседование. Точный срок можно посмотреть в нашем <a href="calculator.html" class="fw-semibold">Калькуляторе сроков</a>.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
+                  Нужно ли личное присутствие при подаче документов?
+                </button>
+              </h3>
+              <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#homeFaqAccordion">
+                <div class="accordion-body text-muted">
+                  Личное присутствие обязательно при первичной сдаче биометрии или если отпечатки пальцев для Шенгена сдавались более 59 месяцев назад. Для США, Великобритании и Канады личная явка требуется практически всегда, но весь подготовительный этап мы выполняем дистанционно.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
+                  Что делать, если ранее уже был отказ в визе?
+                </button>
+              </h3>
+              <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#homeFaqAccordion">
+                <div class="accordion-body text-muted">
+                  Мы запрашиваем официальное письмо об отказе, анализируем пункт отказа (финансовые гарантии, связь со страной проживания или цель поездки), устраняем недочёты и готовим пояснительное письмо (Cover Letter) для повторной подачи.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour" aria-expanded="false" aria-controls="faqFour">
+                  Включены ли консульский и сервисный сборы в стоимость?
+                </button>
+              </h3>
+              <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#homeFaqAccordion">
+                <div class="accordion-body text-muted">
+                  Консульский и визовый сборы оплачиваются отдельно по тарифам посольства выбранной страны, однако мы заранее рассчитываем итоговый бюджет и при необходимости помогаем с оплатой сборов зарубежными картами.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Быстрая заявка (Bootstrap Form) -->
+        <div class="col-lg-5">
+          <div class="card mv-card-static border-0 shadow">
+            <div class="card-header bg-dark text-white p-4 border-0 rounded-top">
+              <h4 class="fw-bold mb-1">Бесплатная оценка шансов</h4>
+              <p class="small text-white-50 mb-0">Оставьте контакты — специалист перезвонит в течение 15 минут</p>
+            </div>
+            <div class="card-body p-4">
+              <form action="contacts.html#request-sent" method="get">
+                <div class="form-floating mb-3">
+                  <input type="text" class="form-control" id="homeName" name="name" placeholder="Иван Петров" required>
+                  <label for="homeName">Ваше имя</label>
+                </div>
+                <div class="form-floating mb-3">
+                  <input type="tel" class="form-control" id="homePhone" name="phone" placeholder="+7 (999) 000-00-00" required>
+                  <label for="homePhone">Телефон или Telegram</label>
+                </div>
+                <div class="form-floating mb-3">
+                  <select class="form-select" id="homeCountry" name="country" required>
+                    <option value="" selected disabled>Выберите направление</option>
+                    <option value="schengen">Шенгенская зона (Франция, Италия, Испания)</option>
+                    <option value="usa">США (B1/B2, учебная, рабочая)</option>
+                    <option value="uk">Великобритания</option>
+                    <option value="canada">Канада</option>
+                    <option value="vnj">ВНЖ и релокация (Европа / ОАЭ)</option>
+                  </select>
+                  <label for="homeCountry">Куда планируете поездку?</label>
+                </div>
+                <div class="form-check mb-4">
+                  <input class="form-check-input" type="checkbox" id="homeAgree" required>
+                  <label class="form-check-label small text-muted" for="homeAgree">
+                    Согласен на обработку персональных данных для консультации
+                  </label>
+                </div>
+                <button type="submit" class="btn btn-mv-gold w-100 py-2">
+                  Получить консультацию <i class="bi bi-send ms-1"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Модальное окно консультации (Bootstrap Modal) -->
+  <div class="modal fade" id="consultationModal" tabindex="-1" aria-labelledby="consultationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header mv-section-navy text-white border-0 rounded-top-4">
+          <div>
+            <h5 class="modal-title fw-bold" id="consultationModalLabel">Запись на консультацию</h5>
+            <p class="small text-white-50 mb-0">В офисе в Москве или онлайн по видеосвязи</p>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form action="contacts.html#request-sent" method="get">
+            <div class="mb-3">
+              <label for="modalName" class="form-label fw-semibold small">Имя и фамилия</label>
+              <input type="text" class="form-control" id="modalName" name="name" placeholder="Анна Соколова" required>
+            </div>
+            <div class="mb-3">
+              <label for="modalPhone" class="form-label fw-semibold small">Телефон</label>
+              <input type="tel" class="form-control" id="modalPhone" name="phone" placeholder="+7 (900) 123-45-67" required>
+            </div>
+            <div class="mb-3">
+              <label for="modalService" class="form-label fw-semibold small">Интересующая услуга</label>
+              <select class="form-select" id="modalService" name="service">
+                <option value="visa">Туристическая / деловая виза</option>
+                <option value="study">Учебная или рабочая виза</option>
+                <option value="vnj">ВНЖ / иммиграция</option>
+                <option value="refusal">Подача после отказа</option>
+              </select>
+            </div>
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-mv-gold">Отправить заявку</button>
+              <button type="button" class="btn btn-light" data-bs-dismiss="modal">Отмена</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Подвал (Footer) -->
+  <footer class="mv-footer pt-5 pb-4 mt-5">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="mv-brand-mark"><i class="bi bi-compass"></i></span>
+            <h5 class="fw-bold mb-0">Meridian Visa</h5>
+          </div>
+          <p class="small mb-3">
+            Независимый визовый центр и миграционное агентство полного цикла. Работаем с туристическими, деловыми, учебными визами и программами ВНЖ с 2014 года.
+          </p>
+          <span class="badge bg-warning bg-opacity-25 text-warning border border-warning border-opacity-25">
+            Работаем официально по договору
+          </span>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h6 class="fw-bold mb-3">Разделы</h6>
+          <ul class="list-unstyled d-grid gap-2 small">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="countries.html">Страны и визы</a></li>
+            <li><a href="documents.html">Документы</a></li>
+            <li><a href="calculator.html">Калькулятор сроков</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h6 class="fw-bold mb-3">Направления</h6>
+          <ul class="list-unstyled d-grid gap-2 small">
+            <li><a href="countries.html#schengen">Визы Шенгенской зоны</a></li>
+            <li><a href="countries.html#usa-canada">Визы в США и Канаду</a></li>
+            <li><a href="countries.html#uk">Визы в Великобританию</a></li>
+            <li><a href="countries.html#asia">Визы в ОАЭ и Японию</a></li>
+            <li><a href="documents.html">Переводы и апостиль</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h6 class="fw-bold mb-3">Контакты</h6>
+          <ul class="list-unstyled d-grid gap-2 small">
+            <li><i class="bi bi-geo-alt me-2 text-warning"></i>Москва, ул. Тверская-Ямская, 24, оф. 408</li>
+            <li><i class="bi bi-telephone me-2 text-warning"></i><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+            <li><i class="bi bi-envelope me-2 text-warning"></i><a href="mailto:info@meridian-visa.ru">info@meridian-visa.ru</a></li>
+            <li><i class="bi bi-clock me-2 text-warning"></i>Пн–Сб: 09:30 – 20:00</li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="mv-footer-divider">
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small pt-2">
+        <span>© 2026 Meridian Visa Center. Все права защищены.</span>
+        <span>Учебный проект · HTML5 + Bootstrap 5</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Только встроенный JS Bootstrap 5.3 -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

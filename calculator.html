@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор сроков оформления визы — Meridian Visa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Верхняя панель -->
+  <div class="mv-topbar py-2 d-none d-lg-block">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-4">
+        <span><i class="bi bi-geo-alt-fill text-warning me-1"></i> Москва, ул. Тверская-Ямская, 24, оф. 408</span>
+        <span><i class="bi bi-clock me-1"></i> Пн–Сб: 09:30 – 20:00</span>
+      </div>
+      <div class="d-flex align-items-center gap-4">
+        <a href="mailto:info@meridian-visa.ru"><i class="bi bi-envelope me-1"></i> info@meridian-visa.ru</a>
+        <a href="tel:+74951234567" class="fw-semibold"><i class="bi bi-telephone-fill me-1"></i> +7 (495) 123-45-67</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Навигация -->
+  <nav class="navbar navbar-expand-lg sticky-top mv-navbar">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="mv-brand-mark"><i class="bi bi-compass"></i></span>
+        <span>Meridian <span class="fw-normal text-secondary">Visa</span></span>
+      </a>
+
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Открыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Главная</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="countries.html" id="countriesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Страны и визы
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="countriesDropdown">
+              <li><a class="dropdown-item fw-semibold" href="countries.html"><i class="bi bi-globe2 me-2 text-primary"></i>Все направления</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="countries.html#schengen">Шенгенская зона</a></li>
+              <li><a class="dropdown-item" href="countries.html#usa-canada">США и Канада</a></li>
+              <li><a class="dropdown-item" href="countries.html#uk">Великобритания</a></li>
+              <li><a class="dropdown-item" href="countries.html#asia">ОАЭ и Азия</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="documents.html">Документы</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="calculator.html">Калькулятор сроков</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contacts.html">Контакты</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn btn-mv-gold btn-sm px-3 py-2" data-bs-toggle="modal" data-bs-target="#consultationModal">
+            <i class="bi bi-calendar2-check me-1"></i> Консультация
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Заголовок -->
+  <header class="mv-page-header">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-2">
+          <li class="breadcrumb-item"><a href="index.html">Главная</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Калькулятор сроков</li>
+        </ol>
+      </nav>
+      <h1 class="display-6 fw-bold mb-2">Калькулятор сроков и стоимости</h1>
+      <p class="lead text-white-50 mb-0">
+        Выберите направление, категорию визы и желаемый темп подготовки — расчёт обновится мгновенно.
+      </p>
+    </div>
+  </header>
+
+  <main class="py-5">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+        <!-- Левая/основная часть: Интерактивный конфигуратор (Bootstrap Tabs + Pure CSS Radio Engine) -->
+        <div class="col-lg-8">
+          <div class="card mv-card-static p-4 p-md-4 shadow-sm">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <h2 class="h4 fw-bold mb-0">Шаг 1. Выберите направление</h2>
+              <span class="badge badge-mv-gold rounded-pill px-3 py-2">Актуально на ноябрь 2026</span>
+            </div>
+
+            <ul class="nav nav-pills mv-pills gap-2 mb-4" id="calcRegionTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="calc-sch-tab" data-bs-toggle="pill" data-bs-target="#calc-sch-pane" type="button" role="tab" aria-selected="true">
+                  Шенгенская зона
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="calc-usa-tab" data-bs-toggle="pill" data-bs-target="#calc-usa-pane" type="button" role="tab" aria-selected="false">
+                  США
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="calc-uk-tab" data-bs-toggle="pill" data-bs-target="#calc-uk-pane" type="button" role="tab" aria-selected="false">
+                  Великобритания
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="calc-ca-tab" data-bs-toggle="pill" data-bs-target="#calc-ca-pane" type="button" role="tab" aria-selected="false">
+                  Канада
+                </button>
+              </li>
+            </ul>
+
+            <div class="tab-content">
+
+              <!-- ========== ПАНЕЛЬ 1: ШЕНГЕН ========== -->
+              <div class="tab-pane fade show active" id="calc-sch-pane" role="tabpanel" aria-labelledby="calc-sch-tab">
+                <div class="calc-engine">
+                  <div class="calc-heading-full">
+                    <h3 class="h6 fw-bold text-uppercase text-muted mb-0">Шаг 2. Тип шенгенской визы</h3>
+                  </div>
+
+                  <input type="radio" name="sch_type" id="sch-tour" class="calc-radio-input" checked>
+                  <label for="sch-tour" class="calc-option-label calc-span-6">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                      <div>
+                        <div class="fw-bold text-dark">Туристическая (C)</div>
+                        <small class="text-muted">Франция, Италия, Испания</small>
+                      </div>
+                      <span class="calc-check-indicator"><i class="bi bi-check-lg"></i></span>
+                    </div>
+                  </label>
+
+                  <input type="radio" name="sch_type" id="sch-biz" class="calc-radio-input">
+                  <label for="sch-biz" class="calc-option-label calc-span-6">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                      <div>
+                        <div class="fw-bold text-dark">Деловая / Бизнес (C)</div>
+                        <small class="text-muted">По приглашению партнёров</small>
+                      </div>
+                      <span class="calc-check-indicator"><i class="bi bi-check-lg"></i></span>
+                    </div>
+                  </label>
+
+                  <input type="radio" name="sch_type" id="sch-stu" class="calc-radio-input">
+                  <label for="sch-stu" class="calc-option-label calc-span-6">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                      <div>
+                        <div class="fw-bold text-dark">Учебная (D)</div>
+                        <small class="text-muted">Курсы, бакалавриат, магистратура</small>
+                      </div>
+                      <span class="calc-check-indicator"><i class="bi bi-check-lg"></i></span>
+                    </div>
+                  </label>
+
+                  <input type="radio" name="sch_type" id="sch-vnj" class="calc-radio-input">
+                  <label for="sch-vnj" class="calc-option-label calc-span-6">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                      <div>
+                        <div class="fw-bold text-dark">ВНЖ / Digital Nomad</div>
+                        <small class="text-muted">Испания, Португалия, Франция</small>
+                      </div>
+                      <span class="calc-check-indicator"><i class="bi bi-check-lg"></i></span>
+                    </div>
+                  </label>
+
+                  <div class="calc-heading-full mt-2">
+                    <h3 class="h6 fw-bold text-uppercase text-muted mb-0">Шаг 3. Темп подготовки и записи</h3>
+                  </div>
+
+                  <input type="radio" name="sch_speed" id="sch-std" class="calc-radio-input" checked>
+                  <label for="sch-std" class="calc-option-label calc-span-6">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                      <div>
+                        <div class="fw-bold text-dark">Стандартный тариф</div>
+                        <small class="text-muted">Плановая запись в визовый центр</small>
+                      </div>
+                      <span class="calc-check-indicator"><i class="bi bi-check-lg"></i></span>
+                    </div>
+                  </label>
+
+                  <input type="radio" name="sch_speed" id="sch-exp" class="calc-radio-input">
+                  <label for="sch-exp" class="calc-option-label calc-span-6">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                      <div>
+                        <div class="fw-bold text-dark">Экспресс-приоритет <span class="badge badge-mv-gold ms-1">Быстрее</span></div>
+                        <small class="text-muted">Подготовка за 24 ч + мониторинг отказных слотов</small>
+                      </div>
+                      <span class="calc-check-indicator"><i class="bi bi-check-lg"></i></span>
+                    </div>
+                  </label>
+
+                  <!-- Вывод результата для Шенгена -->
+                  <div class="calc-results-wrap calc-heading-full mt-3">
+                    <!-- Туризм + Стандарт -->
+                    <div class="calc-output-panel out-sch-tour-std p-4 rounded-4 bg-light border">
+                      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                          <span class="badge badge-mv-navy mb-1">Шенген · Туризм · Стандарт</span>
+                          <h4 class="fw-bold mb-0">Итоговый срок: 18–25 рабочих дней</h4>
+                        </div>
+                        <div class="text-md-end">
+                          <div class="small text-muted">Услуги агентства</div>
+                          <div class="fs-4 fw-bold text-primary">9 500 ₽ <small class="fs-6 fw-normal text-muted">+ 90 € сбор</small></div>
+                        </div>
+                      </div>
+                      <div class="row g-3 small mb-3">
+                        <div class="col-md-4"><div class="p-3 bg-white rounded-3 border h-100"><strong>1. Досье и анкета:</strong><br>2–3 раб. дня</div></div>
+                        <div class="col-md-4"><div class="p-3 bg-white rounded-3 border h-100"><strong>2. Ожидание слота ВЦ:</strong><br>6–10 раб. дней</div></div>
+                        <div class="col-md-4"><div class="p-3 bg-white rounded-3 border h-100"><strong>3. Консульство:</strong><br>10–12 раб. дней</div></div>
+                      </div>
+                      <div class="progress mb-2" style="height: 10px;">
+                        <div class="progress-bar bg-primary" style="width: 15%"></div>
+                        <div class="progress-bar bg-warning" style="width: 35%"></div>
+                        <div class="progress-bar bg-success" style="width: 50%"></div>
+                      </div>
+                      <div class="d-flex justify-content-between small text-muted">
+                        <span>Старт</span><span>Подача биометрии</span><span>Выдача паспорта</span>
+                      </div>
+                    </div>
+
+                    <!-- Туризм + Экспресс -->
+                    <div class="calc-output-panel out-sch-tour-exp p-4 rounded-4 bg-light border">
+                      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                          <span class="badge badge-mv-gold mb-1">Шенген · Туризм · Экспресс</span>
+                          <h4 class="fw-bold mb-0">Итоговый срок: 12–16 рабочих дней</h4>
+                        </div>
+                        <div class="text-md-end">
+                          <div class="small text-muted">Услуги агентства</div>
+                          <div class="fs-4 fw-bold text-primary">14 900 ₽ <small class="fs-6 fw-normal text-muted">+ 90 € сбор</small></div>
+                        </div>
+                      </div>
+                      <div class="row g-3 small mb-3">
+                        <div class="col-md-4"><div class="p-3 bg-white rounded-3 border h-100"><strong>1. Досье за 24 часа:</strong><br>1 раб. день</div></div>
+                        <div class="col-md-4"><div class="p-3 bg-white rounded-3 border h-100"><strong>2. Ближайший слот ВЦ:</strong><br>2–4 раб. дня</div></div>
+                        <div class="col-md-4"><div class="p-3 bg-white rounded-3 border h-100"><strong>3. Консульство:</strong><br>9–11 раб. дней</div></div>
+                      </div>
+                      <div class="progress mb-2" style="height: 10px;">
+                        <div class="progress-bar bg-primary" style="width: 10%"></div>
+                        <div class="progress-bar bg-warning" style="width: 25%"></div>
+                        <div class="progress-bar bg-success" style="width: 65%"></div>
+                      </div>
+                      <div class="d-flex justify-content-between small text-muted">
+                        <span>Старт</span><span>Подача биометрии</span><span>Выдача паспорта</span>
+                      </div>
+                    </div>
+
+                    <!-- Бизнес + Стандарт -->
+                    <div class="calc-output-panel out-sch-biz-std p-4 rounded-4 bg-light border">
+                      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                          <span class="badge badge-mv-navy mb-1">Шенген · Бизнес · Стандарт</span>
+                          <h4 class="fw-bold mb-0">Итоговый срок: 16–22 рабочих дня</h4>
+                        </div>
+                        <div class="text-md-end">
+                          <div class="small text-muted">Услуги агентства</div>
+                          <div class="fs-4 fw-bold text-primary">11 500 ₽ <small class="fs-6 fw-normal text-muted">+ 90 € сбор</small></div>
+                        </div>
+                      </div>
+                      <div class="row g-3 small mb-3">
+                        <div class="col-md-4"><div class="p-3 bg-white rounded-3 border h-100"><strong>1. Проверка приглашения:</strong><br>2 раб. дня</div></div>
+                        <div class="col-md-4"><div class="p-3 bg-white rounded-3 border h-100"><strong>2. Запись на подачу:</strong><br>5–8 раб. дней</div></div>
+                        <div class="col-md-4"><div class="p-3 bg-white rounded-3 border h-100"><strong>3. Консульство:</strong><br>9–12 раб. дней</div></div>
+                      </div>
+                    </div>
+
+                    <!-- Бизнес + Экспресс -->
+                    <div class="calc-output-panel out-sch-biz-exp p-4 rounded-4 bg-light border">
+                      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                          <span class="badge badge-mv-gold mb-1">Шенген · Бизнес · Экспресс</span>
+                          <h4 class="fw-bold mb-0">Итоговый срок: 10–14 рабочих дней</h4>
+                        </div>
+                        <div class="text-md-end">
+                          <div class="small text-muted">Услуги агентства</div>
+                          <div class="fs-4 fw-bold text-primary">16 900 ₽ <small class="fs-6 fw-normal text-muted">+ 90 € сбор</small></div>
+                        </div>
+                      </div>
+                      <p class="small text-muted mb-0">Приоритетная подготовка пакета за 1 рабочий день и запись в ближайшие бизнес-окна визового центра.</p>
+                    </div>
+
+                    <!-- Учебная + Стандарт -->
+                    <div class="calc-output-panel out-sch-stu-std p-4 rounded-4 bg-light border">
+                      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                          <span class="badge badge-mv-navy mb-1">Шенген · Учебная D · Стандарт</span>
+                          <h4 class="fw-bold mb-0">Итоговый срок: 28–45 рабочих дней</h4>
+                        </div>
+                        <div class="text-md-end">
+                          <div class="small text-muted">Услуги агентства</div>
+                          <div class="fs-4 fw-bold text-primary">24 000 ₽</div>
+                        </div>
+                      </div>
+                      <p class="small text-muted mb-0">Включает апостилирование, нотариальные переводы, оформление мотивационного письма и запись в консульство.</p>
+                    </div>
+
+                    <!-- Учебная + Экспресс -->
+                    <div class="calc-output-panel out-sch-stu-exp p-4 rounded-4 bg-light border">
+                      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                          <span class="badge badge-mv-gold mb-1">Шенген · Учебная D · Экспресс</span>
+                          <h4 class="fw-bold mb-0">Итоговый срок: 20–32 рабочих дня</h4>
+                        </div>
+                        <div class="text-md-end">
+                          <div class="small text-muted">Услуги агентства</div>
+                          <div class="fs-4 fw-bold text-primary">32 000 ₽</div>
+                        </div>
+                      </div>
+                      <p class="small text-muted mb-0">Ускоренный перевод и легализация документов за 3–4 дня + приоритетный поиск окна в консульстве.</p>
+                    </div>
+
+                    <!-- ВНЖ + Стандарт -->
+                    <div class="calc-output-panel out-sch-vnj-std p-4 rounded-4 bg-light border">
+                      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                          <span class="badge badge-mv-navy mb-1">Европа · ВНЖ · Стандарт</span>
+                          <h4 class="fw-bold mb-0">Итоговый срок: 40–65 рабочих дней</h4>
+                        </div>
+                        <div class="text-md-end">
+                          <div class="small text-muted">Сопровождение</div>
+                          <div class="fs-4 fw-bold text-primary">от 85 000 ₽</div>
+                        </div>
+                      </div>
+                      <p class="small text-muted mb-0">Сбор апостилей, присяжный перевод (Traductor Jurado), подача заявления в UGE-CE / консульство и получение карты резидента.</p>
+                    </div>
+
+                    <!-- ВНЖ + Экспресс -->
+                    <div class="calc-output-panel out-sch-vnj-exp p-4 rounded-4 bg-light border">
+                      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                          <span class="badge badge-mv-gold mb-1">Европа · ВНЖ · Экспресс (Испания)</span>
+                          <h4 class="fw-bold mb-0">Итоговый срок: 25–35 рабочих дней</h4>
+                        </div>
+                        <div class="text-md-end">
+                          <div class="small text-muted">Сопровождение</div>
+                          <div class="fs-4 fw-bold text-primary">от 115 000 ₽</div>
+                        </div>
+                      </div>
+                      <p class="small text-muted mb-0">Ускоренный формат подачи по программе Digital Nomad внутри Испании (рассмотрение UGE-CE — 20 рабочих дней по регламенту).</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ========== ПАНЕЛЬ 2: США ========== -->
+              <div class="tab-pane fade" id="calc-usa-pane" role="tabpanel" aria-labelledby="calc-usa-tab">
+                <div class="calc-engine">
+                  <div class="calc-heading-full">
+                    <h3 class="h6 fw-bold text-uppercase text-muted mb-0">Шаг 2. Категория визы США</h3>
+                  </div>
+
+                  <input type="radio" name="usa_type" id="usa-tour" class="calc-radio-input" checked>
+                  <label for="usa-tour" class="calc-option-label calc-span-4">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                      <div>
+                        <div class="fw-bold text-dark">B1/B2</div>
+                        <small class="text-muted">Туризм и бизнес</small>
+                      </div>
+                      <span class="calc-check-indicator"><i class="bi bi-check-lg"></i></span>
+                    </div>
+                  </label>
+
+                  <input type="radio" name="usa_type" id="usa-stu" class="calc-radio-input">
+                  <label for="usa-stu" class="calc-option-label calc-span-4">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                      <div>
+                        <div class="fw-bold text-dark">F-1 / J-1</div>
+                        <small class="text-muted">Учебная (I-20)</small>
+                      </div>
+                      <span class="calc-check-indicator"><i class="bi bi-check-lg"></i></span>
+                    </div>
+                  </label>
+
+                  <input type="radio" name="usa_type" id="usa-work" class="calc-radio-input">
+                  <label for="usa-work" class="calc-option-label calc-span-4">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                      <div>
+                        <div class="fw-bold text-dark">O-1 / L-1</div>
+                        <small class="text-muted">Таланты и бизнес</small>
+                      </div>
+                      <span class="calc-check-indicator"><i class="bi bi-check-lg"></i></span>
+                    </div>
+                  </label>
+
+                  <div class="calc-heading-full mt-2">
+                    <h3 class="h6 fw-bold text-uppercase text-muted mb-0">Шаг 3. Темп записи на собеседование</h3>
+                  </div>
+
+                  <input type="radio" name="usa_speed" id="usa-std" class="calc-radio-input" checked>
+                  <label for="usa-std" class="calc-option-label calc-span-6">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                      <div>
+                        <div class="fw-bold text-dark">Плановая запись</div>
+                        <small class="text-muted">Календарь посольства на общих основаниях</small>
+                      </div>
+                      <span class="calc-check-indicator"><i class="bi bi-check-lg"></i></span>
+                    </div>
+                  </label>
+
+                  <input type="radio" name="usa_speed" id="usa-exp" class="calc-radio-input">
+                  <label for="usa-exp" class="calc-option-label calc-span-6">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                      <div>
+                        <div class="fw-bold text-dark">Приоритетный подбор <span class="badge badge-mv-gold ms-1">Быстрее</span></div>
+                        <small class="text-muted">Мониторинг отмен и свободных окон в 4 странах</small>
+                      </div>
+                      <span class="calc-check-indicator"><i class="bi bi-check-lg"></i></span>
+                    </div>
+                  </label>
+
+                  <div class="calc-results-wrap calc-heading-full mt-3">
+                    <div class="calc-output-panel out-usa-tour-std p-4 rounded-4 bg-light border">
+                      <span class="badge badge-mv-navy mb-1">США · B1/B2 · Плановая</span>
+                      <h4 class="fw-bold mb-2">Итоговый срок: 30–50 рабочих дней</h4>
+                      <p class="small text-muted mb-0">Заполнение DS-160 (2–3 дня), оплата MRV ($185), ожидание даты интервью в Астане/Белграде/Ереване (20–40 дней), вклейка визы (3–5 дней).</p>
+                    </div>
+                    <div class="calc-output-panel out-usa-tour-exp p-4 rounded-4 bg-light border">
+                      <span class="badge badge-mv-gold mb-1">США · B1/B2 · Приоритет</span>
+                      <h4 class="fw-bold mb-2">Итоговый срок: 14–25 рабочих дней</h4>
+                      <p class="small text-muted mb-0">Подготовка DS-160 за 24 часа и подбор ближайшего освободившегося слота в Казахстане, Сербии, ОАЭ или Армении.</p>
+                    </div>
+                    <div class="calc-output-panel out-usa-stu-std p-4 rounded-4 bg-light border">
+                      <span class="badge badge-mv-navy mb-1">США · F-1 · Плановая</span>
+                      <h4 class="fw-bold mb-2">Итоговый срок: 20–30 рабочих дней</h4>
+                      <p class="small text-muted mb-0">Для студентов с формой I-20 выделяются приоритетные очереди на собеседование + оплата сбора SEVIS ($350).</p>
+                    </div>
+                    <div class="calc-output-panel out-usa-stu-exp p-4 rounded-4 bg-light border">
+                      <span class="badge badge-mv-gold mb-1">США · F-1 · Приоритет</span>
+                      <h4 class="fw-bold mb-2">Итоговый срок: 10–16 рабочих дней</h4>
+                      <p class="small text-muted mb-0">Ускоренный запрос на экстренное собеседование при скором начале семестра.</p>
+                    </div>
+                    <div class="calc-output-panel out-usa-work-std p-4 rounded-4 bg-light border">
+                      <span class="badge badge-mv-navy mb-1">США · O-1 / L-1 · Стандарт</span>
+                      <h4 class="fw-bold mb-2">Итоговый срок: 90–140 рабочих дней</h4>
+                      <p class="small text-muted mb-0">Сбор доказательной базы, подготовка петиции I-129 в USCIS и прохождение консульского этапа.</p>
+                    </div>
+                    <div class="calc-output-panel out-usa-work-exp p-4 rounded-4 bg-light border">
+                      <span class="badge badge-mv-gold mb-1">США · O-1 / L-1 · Premium Processing</span>
+                      <h4 class="fw-bold mb-2">Итоговый срок: 35–55 рабочих дней</h4>
+                      <p class="small text-muted mb-0">Рассмотрение петиции в USCIS за 15 рабочих дней по процедуре Premium Processing + быстрая запись в консульство.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ========== ПАНЕЛЬ 3: ВЕЛИКОБРИТАНИЯ ========== -->
+              <div class="tab-pane fade" id="calc-uk-pane" role="tabpanel" aria-labelledby="calc-uk-tab">
+                <div class="calc-engine">
+                  <div class="calc-heading-full">
+                    <h3 class="h6 fw-bold text-uppercase text-muted mb-0">Шаг 2. Тип британской визы</h3>
+                  </div>
+
+                  <input type="radio" name="uk_type" id="uk-tour" class="calc-radio-input" checked>
+                  <label for="uk-tour" class="calc-option-label calc-span-4">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                      <div>
+                        <div class="fw-bold text-dark">Visitor</div>
+                        <small class="text-muted">6 мес – 10 лет</small>
+                      </div>
+                      <span class="calc-check-indicator"><i class="bi bi-check-lg"></i></span>
+                    </div>
+                  </label>
+
+                  <input type="radio" name="uk_type" id="uk-stu" class="calc-radio-input">
+                  <label for="uk-stu" class="calc-option-label calc-span-4">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                      <div>
+                        <div class="fw-bold text-dark">Student</div>
+                        <small class="text-muted">По письму CAS</small>
+                      </div>
+                      <span class="calc-check-indicator"><i class="bi bi-check-lg"></i></span>
+                    </div>
+                  </label>
+
+                  <input type="radio" name="uk_type" id="uk-work" class="calc-radio-input">
+                  <label for="uk-work" class="calc-option-label calc-span-4">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                      <div>
+                        <div class="fw-bold text-dark">Skilled Worker</div>
+                        <small class="text-muted">По сертификату CoS</small>
+                      </div>
+                      <span class="calc-check-indicator"><i class="bi bi-check-lg"></i></span>
+                    </div>
+                  </label>
+
+                  <div class="calc-heading-full mt-2">
+                    <h3 class="h6 fw-bold text-uppercase text-muted mb-0">Шаг 3. Тариф UKVI</h3>
+                  </div>
+
+                  <input type="radio" name="uk_speed" id="uk-std" class="calc-radio-input" checked>
+                  <label for="uk-std" class="calc-option-label calc-span-6">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                      <div>
+                        <div class="fw-bold text-dark">Standard UKVI</div>
+                        <small class="text-muted">Базовый срок рассмотрения 15 раб. дней</small>
+                      </div>
+                      <span class="calc-check-indicator"><i class="bi bi-check-lg"></i></span>
+                    </div>
+                  </label>
+
+                  <input type="radio" name="uk_speed" id="uk-exp" class="calc-radio-input">
+                  <label for="uk-exp" class="calc-option-label calc-span-6">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                      <div>
+                        <div class="fw-bold text-dark">Priority Service <span class="badge badge-mv-gold ms-1">5 дней UKVI</span></div>
+                        <small class="text-muted">Ускоренное решение британского МВД</small>
+                      </div>
+                      <span class="calc-check-indicator"><i class="bi bi-check-lg"></i></span>
+                    </div>
+                  </label>
+
+                  <div class="calc-results-wrap calc-heading-full mt-3">
+                    <div class="calc-output-panel out-uk-tour-std p-4 rounded-4 bg-light border">
+                      <span class="badge badge-mv-navy mb-1">UK · Visitor · Standard</span>
+                      <h4 class="fw-bold mb-2">Итоговый срок: 21–28 рабочих дней</h4>
+                      <p class="small text-muted mb-0">Подготовка и переводы (4–5 дней) + запись в TLScontact (3–5 дней) + решение UKVI (15 раб. дней).</p>
+                    </div>
+                    <div class="calc-output-panel out-uk-tour-exp p-4 rounded-4 bg-light border">
+                      <span class="badge badge-mv-gold mb-1">UK · Visitor · Priority</span>
+                      <h4 class="fw-bold mb-2">Итоговый срок: 10–14 рабочих дней</h4>
+                      <p class="small text-muted mb-0">Ускоренная подготовка переводов и рассмотрение в UKVI за 5 рабочих дней с даты биометрии.</p>
+                    </div>
+                    <div class="calc-output-panel out-uk-stu-std p-4 rounded-4 bg-light border">
+                      <span class="badge badge-mv-navy mb-1">UK · Student · Standard</span>
+                      <h4 class="fw-bold mb-2">Итоговый срок: 20–25 рабочих дней</h4>
+                      <p class="small text-muted mb-0">Включает проверку финансов, оплату медсбора IHS и загрузку сканов в портал TLScontact.</p>
+                    </div>
+                    <div class="calc-output-panel out-uk-stu-exp p-4 rounded-4 bg-light border">
+                      <span class="badge badge-mv-gold mb-1">UK · Student · Priority</span>
+                      <h4 class="fw-bold mb-2">Итоговый срок: 8–12 рабочих дней</h4>
+                      <p class="small text-muted mb-0">Приоритетное рассмотрение студенческой заявки за 5 рабочих дней.</p>
+                    </div>
+                    <div class="calc-output-panel out-uk-work-std p-4 rounded-4 bg-light border">
+                      <span class="badge badge-mv-navy mb-1">UK · Skilled Worker · Standard</span>
+                      <h4 class="fw-bold mb-2">Итоговый срок: 22–30 рабочих дней</h4>
+                      <p class="small text-muted mb-0">Проверка CoS, сдача теста IELTS UKVI / подтверждение языка и подача на 3–5 лет.</p>
+                    </div>
+                    <div class="calc-output-panel out-uk-work-exp p-4 rounded-4 bg-light border">
+                      <span class="badge badge-mv-gold mb-1">UK · Skilled Worker · Priority</span>
+                      <h4 class="fw-bold mb-2">Итоговый срок: 9–14 рабочих дней</h4>
+                      <p class="small text-muted mb-0">Рассмотрение рабочей визы за 5 рабочих дней после сдачи биометрии.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ========== ПАНЕЛЬ 4: КАНАДА ========== -->
+              <div class="tab-pane fade" id="calc-ca-pane" role="tabpanel" aria-labelledby="calc-ca-tab">
+                <div class="calc-engine">
+                  <div class="calc-heading-full">
+                    <h3 class="h6 fw-bold text-uppercase text-muted mb-0">Шаг 2. Программа Канады</h3>
+                  </div>
+
+                  <input type="radio" name="ca_type" id="ca-tour" class="calc-radio-input" checked>
+                  <label for="ca-tour" class="calc-option-label calc-span-4">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                      <div>
+                        <div class="fw-bold text-dark">Visitor Visa</div>
+                        <small class="text-muted">Туризм и визиты</small>
+                      </div>
+                      <span class="calc-check-indicator"><i class="bi bi-check-lg"></i></span>
+                    </div>
+                  </label>
+
+                  <input type="radio" name="ca_type" id="ca-stu" class="calc-radio-input">
+                  <label for="ca-stu" class="calc-option-label calc-span-4">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                      <div>
+                        <div class="fw-bold text-dark">Study Permit</div>
+                        <small class="text-muted">Колледжи и вузы</small>
+                      </div>
+                      <span class="calc-check-indicator"><i class="bi bi-check-lg"></i></span>
+                    </div>
+                  </label>
+
+                  <input type="radio" name="ca_type" id="ca-pr" class="calc-radio-input">
+                  <label for="ca-pr" class="calc-option-label calc-span-4">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                      <div>
+                        <div class="fw-bold text-dark">Express Entry</div>
+                        <small class="text-muted">ПМЖ в Канаду</small>
+                      </div>
+                      <span class="calc-check-indicator"><i class="bi bi-check-lg"></i></span>
+                    </div>
+                  </label>
+
+                  <div class="calc-heading-full mt-2">
+                    <h3 class="h6 fw-bold text-uppercase text-muted mb-0">Шаг 3. Темп подготовки</h3>
+                  </div>
+
+                  <input type="radio" name="ca_speed" id="ca-std" class="calc-radio-input" checked>
+                  <label for="ca-std" class="calc-option-label calc-span-6">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                      <div>
+                        <div class="fw-bold text-dark">Стандартная подготовка</div>
+                        <small class="text-muted">Перевод и подача за 7 раб. дней</small>
+                      </div>
+                      <span class="calc-check-indicator"><i class="bi bi-check-lg"></i></span>
+                    </div>
+                  </label>
+
+                  <input type="radio" name="ca_speed" id="ca-exp" class="calc-radio-input">
+                  <label for="ca-exp" class="calc-option-label calc-span-6">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                      <div>
+                        <div class="fw-bold text-dark">Ускоренная подготовка <span class="badge badge-mv-gold ms-1">48 ч</span></div>
+                        <small class="text-muted">Срочный перевод и загрузка в IRCC за 2 дня</small>
+                      </div>
+                      <span class="calc-check-indicator"><i class="bi bi-check-lg"></i></span>
+                    </div>
+                  </label>
+
+                  <div class="calc-results-wrap calc-heading-full mt-3">
+                    <div class="calc-output-panel out-ca-tour-std p-4 rounded-4 bg-light border">
+                      <span class="badge badge-mv-navy mb-1">Канада · Visitor · Стандарт</span>
+                      <h4 class="fw-bold mb-2">Итоговый срок: 35–50 рабочих дней</h4>
+                      <p class="small text-muted mb-0">Подготовка досье (7 дней) + биометрия в VFS Global + рассмотрение в IRCC (25–40 дней) + вклейка визы.</p>
+                    </div>
+                    <div class="calc-output-panel out-ca-tour-exp p-4 rounded-4 bg-light border">
+                      <span class="badge badge-mv-gold mb-1">Канада · Visitor · Ускоренный</span>
+                      <h4 class="fw-bold mb-2">Итоговый срок: 28–42 рабочих дня</h4>
+                      <p class="small text-muted mb-0">Подаём заявку в IRCC за 48 часов, чтобы максимально быстро получить письмо-направление на биометрию (BIL).</p>
+                    </div>
+                    <div class="calc-output-panel out-ca-stu-std p-4 rounded-4 bg-light border">
+                      <span class="badge badge-mv-navy mb-1">Канада · Study Permit · Стандарт</span>
+                      <h4 class="fw-bold mb-2">Итоговый срок: 45–65 рабочих дней</h4>
+                      <p class="small text-muted mb-0">Включает подтверждение письма провинции (PAL), медкомиссию и подробный Study Plan.</p>
+                    </div>
+                    <div class="calc-output-panel out-ca-stu-exp p-4 rounded-4 bg-light border">
+                      <span class="badge badge-mv-gold mb-1">Канада · Study Permit · Ускоренный</span>
+                      <h4 class="fw-bold mb-2">Итоговый срок: 38–55 рабочих дней</h4>
+                      <p class="small text-muted mb-0">Срочное составление Study Plan и перевод документов за 2 рабочих дня.</p>
+                    </div>
+                    <div class="calc-output-panel out-ca-pr-std p-4 rounded-4 bg-light border">
+                      <span class="badge badge-mv-navy mb-1">Канада · Express Entry (PR)</span>
+                      <h4 class="fw-bold mb-2">Итоговый срок: 6–8 месяцев</h4>
+                      <p class="small text-muted mb-0">Оценка диплома (ECA WES), подача профиля в пул, получение ITA и проверка IRCC.</p>
+                    </div>
+                    <div class="calc-output-panel out-ca-pr-exp p-4 rounded-4 bg-light border">
+                      <span class="badge badge-mv-gold mb-1">Канада · Express Entry · Приоритет подготовки</span>
+                      <h4 class="fw-bold mb-2">Итоговый срок: 5–7 месяцев</h4>
+                      <p class="small text-muted mb-0">Параллельная подготовка справок о несудимости и референсов работодателей до получения приглашения ITA.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4 pt-3 border-top">
+              <span class="small text-muted"><i class="bi bi-info-circle me-1"></i> Сроки указаны ориентировочно и зависят от загрузки консульства.</span>
+              <div class="d-flex gap-2">
+                <a href="documents.html" class="btn btn-mv-outline btn-sm">Список документов</a>
+                <button type="button" class="btn btn-mv-gold btn-sm" data-bs-toggle="modal" data-bs-target="#consultationModal">Зафиксировать тариф</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Что влияет на срок (Accordion) -->
+          <div class="mt-4">
+            <h3 class="h5 fw-bold mb-3">Какие факторы влияют на реальные сроки?</h3>
+            <div class="accordion mv-accordion" id="calcFactorsAccordion">
+              <div class="accordion-item">
+                <h4 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#factor1">
+                    Сезонность и праздники в стране назначения
+                  </button>
+                </h4>
+                <div id="factor1" class="accordion-collapse collapse" data-bs-parent="#calcFactorsAccordion">
+                  <div class="accordion-body small text-muted">
+                    В мае–августе и перед новогодними праздниками очереди на запись в визовые центры Шенгена увеличиваются на 1–2 недели.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h4 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#factor2">
+                    Наличие биометрии VIS за последние 59 месяцев
+                  </button>
+                </h4>
+                <div id="factor2" class="accordion-collapse collapse" data-bs-parent="#calcFactorsAccordion">
+                  <div class="accordion-body small text-muted">
+                    При подаче в некоторые шенгенские консульства с актуальной биометрией возможна подача без личной явки или с меньшим временем ожидания окна.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Персональный расчёт через форму -->
+        <div class="col-lg-4">
+          <div class="card mv-card-static border-0 shadow">
+            <div class="card-header mv-section-navy text-white p-4 border-0 rounded-top">
+              <h4 class="h5 fw-bold mb-1">Индивидуальный расчёт</h4>
+              <p class="small text-white-50 mb-0">Укажите дату вылета — проверим, успеваем ли к поездке</p>
+            </div>
+            <div class="card-body p-4">
+              <form action="contacts.html#request-sent" method="get">
+                <div class="mb-3">
+                  <label for="calcCountry" class="form-label small fw-semibold">Страна назначения</label>
+                  <select class="form-select" id="calcCountry" name="country" required>
+                    <option value="Франция">Франция</option>
+                    <option value="Италия">Италия</option>
+                    <option value="Испания">Испания</option>
+                    <option value="США">США</option>
+                    <option value="Великобритания">Великобритания</option>
+                    <option value="Канада">Канада</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label for="calcDate" class="form-label small fw-semibold">Планируемая дата вылета</label>
+                  <input type="date" class="form-control" id="calcDate" name="date" required>
+                </div>
+                <div class="mb-3">
+                  <label for="calcApplicants" class="form-label small fw-semibold">Количество заявителей</label>
+                  <select class="form-select" id="calcApplicants" name="applicants">
+                    <option value="1">1 человек</option>
+                    <option value="2">2 человека (семья / пара)</option>
+                    <option value="3+">3 и более человек</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label for="calcPhone" class="form-label small fw-semibold">Телефон для ответа</label>
+                  <input type="tel" class="form-control" id="calcPhone" name="phone" placeholder="+7 (999) 000-00-00" required>
+                </div>
+                <button type="submit" class="btn btn-mv-gold w-100">Проверить реальные слоты</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Модальное окно -->
+  <div class="modal fade" id="consultationModal" tabindex="-1" aria-labelledby="consultationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header mv-section-navy text-white border-0 rounded-top-4">
+          <div>
+            <h5 class="modal-title fw-bold" id="consultationModalLabel">Фиксация тарифа и слота</h5>
+            <p class="small text-white-50 mb-0">Менеджер свяжется с вами в течение 15 минут</p>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form action="contacts.html#request-sent" method="get">
+            <div class="mb-3">
+              <label for="modalName" class="form-label fw-semibold small">Имя</label>
+              <input type="text" class="form-control" id="modalName" name="name" placeholder="Екатерина Волкова" required>
+            </div>
+            <div class="mb-3">
+              <label for="modalPhone" class="form-label fw-semibold small">Телефон</label>
+              <input type="tel" class="form-control" id="modalPhone" name="phone" placeholder="+7 (900) 123-45-67" required>
+            </div>
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-mv-gold">Зафиксировать условия</button>
+              <button type="button" class="btn btn-light" data-bs-dismiss="modal">Отмена</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Подвал -->
+  <footer class="mv-footer pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="mv-brand-mark"><i class="bi bi-compass"></i></span>
+            <h5 class="fw-bold mb-0">Meridian Visa</h5>
+          </div>
+          <p class="small mb-3">
+            Независимый визовый центр и миграционное агентство полного цикла. Работаем с туристическими, деловыми, учебными визами и программами ВНЖ с 2014 года.
+          </p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="fw-bold mb-3">Разделы</h6>
+          <ul class="list-unstyled d-grid gap-2 small">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="countries.html">Страны и визы</a></li>
+            <li><a href="documents.html">Документы</a></li>
+            <li><a href="calculator.html">Калькулятор сроков</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h6 class="fw-bold mb-3">Направления</h6>
+          <ul class="list-unstyled d-grid gap-2 small">
+            <li><a href="countries.html#schengen">Визы Шенгенской зоны</a></li>
+            <li><a href="countries.html#usa-canada">Визы в США и Канаду</a></li>
+            <li><a href="countries.html#uk">Визы в Великобританию</a></li>
+            <li><a href="countries.html#asia">Визы в ОАЭ и Японию</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h6 class="fw-bold mb-3">Контакты</h6>
+          <ul class="list-unstyled d-grid gap-2 small">
+            <li><i class="bi bi-geo-alt me-2 text-warning"></i>Москва, ул. Тверская-Ямская, 24, оф. 408</li>
+            <li><i class="bi bi-telephone me-2 text-warning"></i><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+            <li><i class="bi bi-envelope me-2 text-warning"></i><a href="mailto:info@meridian-visa.ru">info@meridian-visa.ru</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="mv-footer-divider">
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small pt-2">
+        <span>© 2026 Meridian Visa Center. Все права защищены.</span>
+        <span>Учебный проект · HTML5 + Bootstrap 5</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

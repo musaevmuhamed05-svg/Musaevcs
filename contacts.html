@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакты и офисы — Meridian Visa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Верхняя панель -->
+  <div class="mv-topbar py-2 d-none d-lg-block">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-4">
+        <span><i class="bi bi-geo-alt-fill text-warning me-1"></i> Москва, ул. Тверская-Ямская, 24, оф. 408</span>
+        <span><i class="bi bi-clock me-1"></i> Пн–Сб: 09:30 – 20:00</span>
+      </div>
+      <div class="d-flex align-items-center gap-4">
+        <a href="mailto:info@meridian-visa.ru"><i class="bi bi-envelope me-1"></i> info@meridian-visa.ru</a>
+        <a href="tel:+74951234567" class="fw-semibold"><i class="bi bi-telephone-fill me-1"></i> +7 (495) 123-45-67</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Навигация -->
+  <nav class="navbar navbar-expand-lg sticky-top mv-navbar">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="mv-brand-mark"><i class="bi bi-compass"></i></span>
+        <span>Meridian <span class="fw-normal text-secondary">Visa</span></span>
+      </a>
+
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Открыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Главная</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="countries.html" id="countriesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Страны и визы
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="countriesDropdown">
+              <li><a class="dropdown-item fw-semibold" href="countries.html"><i class="bi bi-globe2 me-2 text-primary"></i>Все направления</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="countries.html#schengen">Шенгенская зона</a></li>
+              <li><a class="dropdown-item" href="countries.html#usa-canada">США и Канада</a></li>
+              <li><a class="dropdown-item" href="countries.html#uk">Великобритания</a></li>
+              <li><a class="dropdown-item" href="countries.html#asia">ОАЭ и Азия</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="documents.html">Документы</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="calculator.html">Калькулятор сроков</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="contacts.html">Контакты</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn btn-mv-gold btn-sm px-3 py-2" data-bs-toggle="modal" data-bs-target="#consultationModal">
+            <i class="bi bi-calendar2-check me-1"></i> Консультация
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Заголовок -->
+  <header class="mv-page-header">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-2">
+          <li class="breadcrumb-item"><a href="index.html">Главная</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Контакты</li>
+        </ol>
+      </nav>
+      <h1 class="display-6 fw-bold mb-2">Офисы и запись на приём</h1>
+      <p class="lead text-white-50 mb-0">
+        Принимаем в офисах в Москве и Санкт-Петербурге, а также консультируем дистанционно по всему миру.
+      </p>
+    </div>
+  </header>
+
+  <main class="py-5">
+    <div class="container">
+
+      <!-- Баннер подтверждения при переходе по #request-sent (CSS :target) -->
+      <div id="request-sent" class="alert alert-success alert-dismissible fade show border-0 shadow-sm rounded-3 mb-4" role="alert">
+        <div class="d-flex align-items-center gap-3">
+          <i class="bi bi-check-circle-fill fs-4"></i>
+          <div>
+            <strong>Заявка успешно принята!</strong> Наш визовый специалист свяжется с вами в течение 15 минут в рабочее время.
+          </div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрыть"></button>
+      </div>
+
+      <!-- Контактные карточки -->
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 mb-5">
+        <div class="col">
+          <div class="card mv-card h-100 p-4">
+            <div class="mv-icon-box mb-3"><i class="bi bi-telephone-fill"></i></div>
+            <h5 class="fw-bold">Телефон</h5>
+            <p class="small text-muted mb-2">Единая горячая линия по всем странам</p>
+            <a href="tel:+74951234567" class="fw-bold text-decoration-none">+7 (495) 123-45-67</a>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card mv-card h-100 p-4">
+            <div class="mv-icon-box mb-3"><i class="bi bi-envelope-fill"></i></div>
+            <h5 class="fw-bold">Электронная почта</h5>
+            <p class="small text-muted mb-2">Для отправки сканов и корпоративных запросов</p>
+            <a href="mailto:info@meridian-visa.ru" class="fw-bold text-decoration-none">info@meridian-visa.ru</a>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card mv-card h-100 p-4">
+            <div class="mv-icon-box mb-3"><i class="bi bi-geo-alt-fill"></i></div>
+            <h5 class="fw-bold">Центральный офис</h5>
+            <p class="small text-muted mb-2">Москва, 4 минуты пешком от м. Белорусская</p>
+            <span class="fw-semibold small">ул. Тверская-Ямская, 24, оф. 408</span>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card mv-card h-100 p-4">
+            <div class="mv-icon-box mb-3"><i class="bi bi-clock-fill"></i></div>
+            <h5 class="fw-bold">График работы</h5>
+            <p class="small text-muted mb-1">Пн–Пт: 09:30 – 20:00</p>
+            <p class="small text-muted mb-0">Сб: 10:30 – 17:00 · Вс: выходной</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Карта и форма обратной связи -->
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-6">
+          <div class="card mv-card-static overflow-hidden mb-4">
+            <img src="assets/office-map.svg" class="img-fluid w-100" alt="Схема проезда к офису Meridian Visa в Москве">
+            <div class="card-body p-4">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="fw-bold mb-0">Как добраться до офиса</h5>
+                <span class="badge badge-mv-gold">Есть гостевая парковка</span>
+              </div>
+              <p class="small text-muted mb-3">
+                Выход № 3 со станции метро «Белорусская» (кольцевая), двигайтесь вдоль ул. Тверская-Ямская до БЦ «Горизонт». На ресепшене назовите визовый центр Meridian Visa, 4 этаж, офис 408.
+              </p>
+              <div class="accordion mv-accordion" id="branchesAccordion">
+                <div class="accordion-item">
+                  <h6 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#spbBranch">
+                      Филиал в Санкт-Петербурге — Невский пр-т, 88
+                    </button>
+                  </h6>
+                  <div id="spbBranch" class="accordion-collapse collapse" data-bs-parent="#branchesAccordion">
+                    <div class="accordion-body small text-muted">
+                      <strong>Адрес:</strong> г. Санкт-Петербург, Невский пр-т, д. 88, БЦ «Невский», оф. 214 (м. Маяковская).<br>
+                      <strong>Телефон:</strong> +7 (812) 456-78-90<br>
+                      <strong>График:</strong> Пн–Пт 10:00 – 19:00.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Форма обратной связи -->
+        <div class="col-lg-6">
+          <div class="card mv-card-static p-4 p-md-5 shadow-sm">
+            <span class="badge badge-mv-navy align-self-start rounded-pill px-3 py-2 mb-2">Обратная связь</span>
+            <h2 class="h3 fw-bold mb-2">Запишитесь на встречу или звонок</h2>
+            <p class="small text-muted mb-4">
+              Оставьте заявку — подберём удобное время визита в офис или проведём онлайн-разбор по видеосвязи.
+            </p>
+
+            <form action="#request-sent" method="get">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="contactName" name="name" placeholder="Иван Иванов" required>
+                    <label for="contactName">Ваше имя</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="tel" class="form-control" id="contactPhone" name="phone" placeholder="+7 (999) 123-45-67" required>
+                    <label for="contactPhone">Телефон</label>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="form-floating">
+                    <input type="email" class="form-control" id="contactEmail" name="email" placeholder="name@example.com">
+                    <label for="contactEmail">E-mail (необязательно)</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <select class="form-select" id="contactFormat" name="format">
+                      <option value="office">Лично в офисе (Москва)</option>
+                      <option value="spb">Лично в офисе (СПб)</option>
+                      <option value="online">Онлайн-консультация</option>
+                    </select>
+                    <label for="contactFormat">Формат встречи</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="date" class="form-control" id="contactDate" name="visit_date">
+                    <label for="contactDate">Удобная дата</label>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="form-floating">
+                    <textarea class="form-control" placeholder="Комментарий" id="contactComment" name="comment" style="height: 110px"></textarea>
+                    <label for="contactComment">Страна, тип визы или вопрос</label>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="contactAgree" required>
+                    <label class="form-check-label small text-muted" for="contactAgree">
+                      Я согласен на обработку персональных данных в соответствии с политикой конфиденциальности
+                    </label>
+                  </div>
+                </div>
+                <div class="col-12 d-grid d-sm-flex gap-2 mt-2">
+                  <button type="submit" class="btn btn-mv-gold px-4 py-2">
+                    Отправить заявку <i class="bi bi-check2-circle ms-1"></i>
+                  </button>
+                  <button type="reset" class="btn btn-outline-secondary px-4 py-2">Очистить</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Модальное окно -->
+  <div class="modal fade" id="consultationModal" tabindex="-1" aria-labelledby="consultationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header mv-section-navy text-white border-0 rounded-top-4">
+          <div>
+            <h5 class="modal-title fw-bold" id="consultationModalLabel">Экспресс-заявка</h5>
+            <p class="small text-white-50 mb-0">Перезвоним в течение 15 минут</p>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form action="#request-sent" method="get">
+            <div class="mb-3">
+              <label for="modalName" class="form-label fw-semibold small">Имя</label>
+              <input type="text" class="form-control" id="modalName" name="name" placeholder="Мария Смирнова" required>
+            </div>
+            <div class="mb-3">
+              <label for="modalPhone" class="form-label fw-semibold small">Телефон</label>
+              <input type="tel" class="form-control" id="modalPhone" name="phone" placeholder="+7 (900) 123-45-67" required>
+            </div>
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-mv-gold">Жду звонка</button>
+              <button type="button" class="btn btn-light" data-bs-dismiss="modal">Закрыть</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Подвал -->
+  <footer class="mv-footer pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="mv-brand-mark"><i class="bi bi-compass"></i></span>
+            <h5 class="fw-bold mb-0">Meridian Visa</h5>
+          </div>
+          <p class="small mb-3">
+            Независимый визовый центр и миграционное агентство полного цикла. Работаем с туристическими, деловыми, учебными визами и программами ВНЖ с 2014 года.
+          </p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="fw-bold mb-3">Разделы</h6>
+          <ul class="list-unstyled d-grid gap-2 small">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="countries.html">Страны и визы</a></li>
+            <li><a href="documents.html">Документы</a></li>
+            <li><a href="calculator.html">Калькулятор сроков</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h6 class="fw-bold mb-3">Направления</h6>
+          <ul class="list-unstyled d-grid gap-2 small">
+            <li><a href="countries.html#schengen">Визы Шенгенской зоны</a></li>
+            <li><a href="countries.html#usa-canada">Визы в США и Канаду</a></li>
+            <li><a href="countries.html#uk">Визы в Великобританию</a></li>
+            <li><a href="countries.html#asia">Визы в ОАЭ и Японию</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h6 class="fw-bold mb-3">Контакты</h6>
+          <ul class="list-unstyled d-grid gap-2 small">
+            <li><i class="bi bi-geo-alt me-2 text-warning"></i>Москва, ул. Тверская-Ямская, 24, оф. 408</li>
+            <li><i class="bi bi-telephone me-2 text-warning"></i><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+            <li><i class="bi bi-envelope me-2 text-warning"></i><a href="mailto:info@meridian-visa.ru">info@meridian-visa.ru</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="mv-footer-divider">
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small pt-2">
+        <span>© 2026 Meridian Visa Center. Все права защищены.</span>
+        <span>Учебный проект · HTML5 + Bootstrap 5</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

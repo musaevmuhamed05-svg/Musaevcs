@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Документы на визу — Meridian Visa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Верхняя панель -->
+  <div class="mv-topbar py-2 d-none d-lg-block">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-4">
+        <span><i class="bi bi-geo-alt-fill text-warning me-1"></i> Москва, ул. Тверская-Ямская, 24, оф. 408</span>
+        <span><i class="bi bi-clock me-1"></i> Пн–Сб: 09:30 – 20:00</span>
+      </div>
+      <div class="d-flex align-items-center gap-4">
+        <a href="mailto:info@meridian-visa.ru"><i class="bi bi-envelope me-1"></i> info@meridian-visa.ru</a>
+        <a href="tel:+74951234567" class="fw-semibold"><i class="bi bi-telephone-fill me-1"></i> +7 (495) 123-45-67</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Навигация -->
+  <nav class="navbar navbar-expand-lg sticky-top mv-navbar">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="mv-brand-mark"><i class="bi bi-compass"></i></span>
+        <span>Meridian <span class="fw-normal text-secondary">Visa</span></span>
+      </a>
+
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Открыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Главная</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="countries.html" id="countriesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Страны и визы
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="countriesDropdown">
+              <li><a class="dropdown-item fw-semibold" href="countries.html"><i class="bi bi-globe2 me-2 text-primary"></i>Все направления</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="countries.html#schengen">Шенгенская зона</a></li>
+              <li><a class="dropdown-item" href="countries.html#usa-canada">США и Канада</a></li>
+              <li><a class="dropdown-item" href="countries.html#uk">Великобритания</a></li>
+              <li><a class="dropdown-item" href="countries.html#asia">ОАЭ и Азия</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="documents.html">Документы</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="calculator.html">Калькулятор сроков</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contacts.html">Контакты</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn btn-mv-gold btn-sm px-3 py-2" data-bs-toggle="modal" data-bs-target="#consultationModal">
+            <i class="bi bi-calendar2-check me-1"></i> Консультация
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Заголовок -->
+  <header class="mv-page-header">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-2">
+          <li class="breadcrumb-item"><a href="index.html">Главная</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Документы</li>
+        </ol>
+      </nav>
+      <h1 class="display-6 fw-bold mb-2">Требования к документам и чек-листы</h1>
+      <p class="lead text-white-50 mb-0">
+        Подробный перечень бумаг по статусу заявителя, правила оформления справок и услуги перевода.
+      </p>
+    </div>
+  </header>
+
+  <main class="py-5">
+    <div class="container">
+
+      <!-- Важное уведомление (Dismissible Alert) -->
+      <div class="alert alert-warning alert-dismissible fade show border-0 shadow-sm rounded-3 d-flex align-items-start gap-3 mb-5" role="alert">
+        <i class="bi bi-exclamation-triangle-fill fs-4 mt-1"></i>
+        <div>
+          <h6 class="fw-bold mb-1">Обратите внимание на срок действия паспорта и справок</h6>
+          <p class="small mb-0">
+            Загранпаспорт должен действовать минимум <strong>3–6 месяцев после даты возвращения</strong> и содержать не менее 2 чистых страниц. Справки с работы и из банка действительны <strong>30 календарных дней</strong> на момент подачи.
+          </p>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрыть"></button>
+      </div>
+
+      <!-- Вкладки по статусу заявителя (Bootstrap Nav Tabs) -->
+      <section class="mb-5">
+        <h2 class="h3 fw-bold mb-3">Пакет документов по вашему статусу</h2>
+        <p class="text-muted mb-4">Выберите категорию занятости, чтобы увидеть обязательные и дополнительные документы</p>
+
+        <ul class="nav nav-pills mv-pills gap-2 mb-4" id="applicantTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="emp-tab" data-bs-toggle="pill" data-bs-target="#emp-pane" type="button" role="tab" aria-selected="true">
+              <i class="bi bi-briefcase me-1"></i> Наёмный сотрудник
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="ip-tab" data-bs-toggle="pill" data-bs-target="#ip-pane" type="button" role="tab" aria-selected="false">
+              <i class="bi bi-shop me-1"></i> ИП / Самозанятый
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="stu-tab" data-bs-toggle="pill" data-bs-target="#stu-pane" type="button" role="tab" aria-selected="false">
+              <i class="bi bi-mortarboard me-1"></i> Студент / Школьник
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="ret-tab" data-bs-toggle="pill" data-bs-target="#ret-pane" type="button" role="tab" aria-selected="false">
+              <i class="bi bi-person-check me-1"></i> Пенсионер
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="kid-tab" data-bs-toggle="pill" data-bs-target="#kid-pane" type="button" role="tab" aria-selected="false">
+              <i class="bi bi-people me-1"></i> Дети до 18 лет
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <!-- Наёмный сотрудник -->
+          <div class="tab-pane fade show active" id="emp-pane" role="tabpanel">
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="card mv-card-static h-100 p-4">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">Базовые документы</h5>
+                    <span class="badge text-bg-primary">Обязательно</span>
+                  </div>
+                  <ul class="list-group list-group-flush small">
+                    <li class="list-group-item px-0"><i class="bi bi-check2-circle text-success me-2"></i>Действующий загранпаспорт + копии предыдущих виз за 3 года</li>
+                    <li class="list-group-item px-0"><i class="bi bi-check2-circle text-success me-2"></i>Паспорт гражданина РФ (копии страниц с отметками)</li>
+                    <li class="list-group-item px-0"><i class="bi bi-check2-circle text-success me-2"></i>2 цветные фотографии 3,5×4,5 см на белом фоне (не старше 6 мес.)</li>
+                    <li class="list-group-item px-0"><i class="bi bi-check2-circle text-success me-2"></i>Подписанная визовая анкета и согласие на обработку данных</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card mv-card-static h-100 p-4">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">Занятость и финансы</h5>
+                    <span class="badge badge-mv-gold">Для трудоустроенных</span>
+                  </div>
+                  <ul class="list-group list-group-flush small">
+                    <li class="list-group-item px-0"><i class="bi bi-check2-circle text-success me-2"></i>Справка с места работы на фирменном бланке (должность, оклад, даты отпуска)</li>
+                    <li class="list-group-item px-0"><i class="bi bi-check2-circle text-success me-2"></i>Справка из банка об остатке на счёте с мокрой печатью / QR-кодом</li>
+                    <li class="list-group-item px-0"><i class="bi bi-check2-circle text-success me-2"></i>Выписка о движении средств за последние 3 месяца</li>
+                    <li class="list-group-item px-0"><i class="bi bi-info-circle text-primary me-2"></i>Выписка из электронной трудовой книжки (для Шенгена ряда стран)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ИП и самозанятый -->
+          <div class="tab-pane fade" id="ip-pane" role="tabpanel">
+            <div class="card mv-card-static p-4">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0">Документы для ИП и самозанятых</h5>
+                <span class="badge badge-mv-navy">Доход и регистрация</span>
+              </div>
+              <div class="row g-3 small">
+                <div class="col-md-6">
+                  <ul class="list-unstyled d-grid gap-2 mb-0">
+                    <li><i class="bi bi-check2-circle text-success me-2"></i>Лист записи ЕГРИП (или свидетельство о регистрации ИП)</li>
+                    <li><i class="bi bi-check2-circle text-success me-2"></i>Налоговая декларация 3-НДФЛ / УСН за последний отчётный год</li>
+                    <li><i class="bi bi-check2-circle text-success me-2"></i>Для самозанятых: справка о постановке на учёт КНД 1122035</li>
+                  </ul>
+                </div>
+                <div class="col-md-6">
+                  <ul class="list-unstyled d-grid gap-2 mb-0">
+                    <li><i class="bi bi-check2-circle text-success me-2"></i>Справка о состоянии расчётов (доходах) из «Мой налог» за 6–12 мес.</li>
+                    <li><i class="bi bi-check2-circle text-success me-2"></i>Выписка с расчётного или личного счёта с движением средств</li>
+                    <li><i class="bi bi-check2-circle text-success me-2"></i>Базовый пакет (паспорта, фото 3,5×4,5, страховка, брони)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Студент -->
+          <div class="tab-pane fade" id="stu-pane" role="tabpanel">
+            <div class="card mv-card-static p-4">
+              <h5 class="fw-bold mb-3">Документы для студентов и школьников</h5>
+              <ul class="list-unstyled d-grid gap-2 small mb-0">
+                <li><i class="bi bi-check2-circle text-success me-2"></i>Справка из школы, колледжа или вуза (оригинал с печатью учебного заведения)</li>
+                <li><i class="bi bi-check2-circle text-success me-2"></i>Копия студенческого билета</li>
+                <li><i class="bi bi-check2-circle text-success me-2"></i>При отсутствии личного счёта — спонсорское письмо от одного из родителей + справка с его работы, выписка из банка и копия паспорта спонсора</li>
+                <li><i class="bi bi-check2-circle text-success me-2"></i>Документ, подтверждающий родство со спонсором (свидетельство о рождении)</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Пенсионер -->
+          <div class="tab-pane fade" id="ret-pane" role="tabpanel">
+            <div class="card mv-card-static p-4">
+              <h5 class="fw-bold mb-3">Документы для пенсионеров</h5>
+              <ul class="list-unstyled d-grid gap-2 small mb-0">
+                <li><i class="bi bi-check2-circle text-success me-2"></i>Копия пенсионного удостоверения или справка о назначении пенсии из СФР</li>
+                <li><i class="bi bi-check2-circle text-success me-2"></i>Личная банковская выписка с остатком средств либо спонсорское письмо от работающих родственников</li>
+                <li><i class="bi bi-check2-circle text-success me-2"></i>Документы на собственность (недвижимость, автомобиль) — усиливают связь со страной проживания</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Дети -->
+          <div class="tab-pane fade" id="kid-pane" role="tabpanel">
+            <div class="card mv-card-static p-4">
+              <h5 class="fw-bold mb-3">Документы для несовершеннолетних (до 18 лет)</h5>
+              <ul class="list-unstyled d-grid gap-2 small mb-0">
+                <li><i class="bi bi-check2-circle text-success me-2"></i>Свидетельство о рождении (оригинал + копия, для стран UK/США/Канады — с переводом)</li>
+                <li><i class="bi bi-check2-circle text-success me-2"></i>Нотариальное согласие на выезд от одного или обоих родителей, если ребёнок путешествует без одного/обоих родителей</li>
+                <li><i class="bi bi-check2-circle text-success me-2"></i>Копии первых страниц загранпаспортов и действующих виз сопровождающих родителей</li>
+                <li><i class="bi bi-check2-circle text-success me-2"></i>Спонсорское письмо от родителя + финансовые гарантии</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Аккордеон с детальными требованиями -->
+      <section class="mb-5">
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-8">
+            <h2 class="h3 fw-bold mb-3">Подробный разбор разделов досье</h2>
+            <div class="accordion mv-accordion" id="docsAccordion">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#docBlock1" aria-expanded="true">
+                    1. Загранпаспорт и требования к фотографиям
+                  </button>
+                </h3>
+                <div id="docBlock1" class="accordion-collapse collapse show" data-bs-parent="#docsAccordion">
+                  <div class="accordion-body small text-muted">
+                    Загранпаспорт не должен иметь повреждений, отслоений ламинации и посторонних записей. Фотографии выполняются на матовой фотобумаге (для Шенгена 3,5×4,5 см, для США 5×5 см), лицо должно занимать 70–80% кадра без головных уборов и затемнённых очков.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#docBlock2" aria-expanded="false">
+                    2. Финансовые гарантии и рекомендованный остаток
+                  </button>
+                </h3>
+                <div id="docBlock2" class="accordion-collapse collapse" data-bs-parent="#docsAccordion">
+                  <div class="accordion-body small text-muted">
+                    Для краткосрочной шенгенской визы рекомендуется показывать от 100–120 € на каждый день пребывания плюс стоимость перелёта и проживания (оптимально от 250 000–350 000 ₽ на счёте). Для Великобритании и Канады важен не только остаток, но и регулярность поступлений, сопоставимая с доходом в справке с работы.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#docBlock3" aria-expanded="false">
+                    3. Подтверждение цели поездки и проживания
+                  </button>
+                </h3>
+                <div id="docBlock3" class="accordion-collapse collapse" data-bs-parent="#docsAccordion">
+                  <div class="accordion-body small text-muted">
+                    Туристам потребуются брони отелей на весь срок поездки и маршрутный лист с авиабилетами. Для деловой визы — официальное приглашение от принимающей компании на бланке; для гостевой — приглашение от резидента/гражданина страны и подтверждение родства или знакомства.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#docBlock4" aria-expanded="false">
+                    4. Медицинская страховка и биометрия
+                  </button>
+                </h3>
+                <div id="docBlock4" class="accordion-collapse collapse" data-bs-parent="#docsAccordion">
+                  <div class="accordion-body small text-muted">
+                    Полис для стран Шенгена должен действовать на всей территории Шенгенской зоны с минимальным покрытием 30 000 € без франшизы и включать репатриацию. Биометрические данные (отпечатки 10 пальцев и цифровое фото) сдаются в визовом центре.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#docBlock5" aria-expanded="false">
+                    5. Нотариальный перевод и апостиль (для ВНЖ и D-виз)
+                  </button>
+                </h3>
+                <div id="docBlock5" class="accordion-collapse collapse" data-bs-parent="#docsAccordion">
+                  <div class="accordion-body small text-muted">
+                    При подаче на ВНЖ, учебные и рабочие визы оригиналы свидетельств ЗАГС, дипломов и справок о несудимости предварительно апостилируются в Минюсте или МВД, после чего переводятся присяжным (sworn) или нотариальным переводчиком.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Боковая колонка: доп. услуги -->
+          <div class="col-lg-4">
+            <div class="card mv-section-navy text-white border-0 rounded-4 p-4 shadow">
+              <span class="badge bg-warning text-dark align-self-start mb-3">Сервис «Под ключ»</span>
+              <h4 class="fw-bold mb-2">Оформим недостающие бумаги за вас</h4>
+              <p class="small text-white-50 mb-4">
+                Если у вас нет времени на переводы, заполнение сложных анкет или оформление полиса — всё сделаем в нашем офисе за 1 день.
+              </p>
+              <ul class="list-unstyled small d-grid gap-2 mb-4">
+                <li class="d-flex justify-content-between border-bottom border-white border-opacity-10 pb-2">
+                  <span>Заполнение анкеты DS-160 / UK</span>
+                  <strong class="text-warning">3 500 ₽</strong>
+                </li>
+                <li class="d-flex justify-content-between border-bottom border-white border-opacity-10 pb-2">
+                  <span>Перевод документа на англ./исп.</span>
+                  <strong class="text-warning">от 950 ₽</strong>
+                </li>
+                <li class="d-flex justify-content-between border-bottom border-white border-opacity-10 pb-2">
+                  <span>Полис ВЗР 30 000 € (год/поездка)</span>
+                  <strong class="text-warning">от 1 400 ₽</strong>
+                </li>
+                <li class="d-flex justify-content-between">
+                  <span>Мотивационное письмо (Cover Letter)</span>
+                  <strong class="text-warning">4 500 ₽</strong>
+                </li>
+              </ul>
+              <div class="d-grid gap-2">
+                <button type="button" class="btn btn-mv-gold" data-bs-toggle="modal" data-bs-target="#consultationModal">Заказать подготовку</button>
+                <a href="calculator.html" class="btn btn-outline-light">Калькулятор сроков</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Модальное окно консультации -->
+  <div class="modal fade" id="consultationModal" tabindex="-1" aria-labelledby="consultationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header mv-section-navy text-white border-0 rounded-top-4">
+          <div>
+            <h5 class="modal-title fw-bold" id="consultationModalLabel">Проверка пакета документов</h5>
+            <p class="small text-white-50 mb-0">Бесплатный первичный аудит ваших справок</p>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form action="contacts.html#request-sent" method="get">
+            <div class="mb-3">
+              <label for="modalName" class="form-label fw-semibold small">Имя</label>
+              <input type="text" class="form-control" id="modalName" name="name" placeholder="Дмитрий Орлов" required>
+            </div>
+            <div class="mb-3">
+              <label for="modalPhone" class="form-label fw-semibold small">Телефон</label>
+              <input type="tel" class="form-control" id="modalPhone" name="phone" placeholder="+7 (900) 123-45-67" required>
+            </div>
+            <div class="mb-3">
+              <label for="modalService" class="form-label fw-semibold small">Что нужно подготовить?</label>
+              <select class="form-select" id="modalService" name="service">
+                <option value="full">Полный пакет на визу</option>
+                <option value="translate">Переводы и апостиль</option>
+                <option value="form">Заполнение анкеты и страховка</option>
+              </select>
+            </div>
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-mv-gold">Отправить заявку</button>
+              <button type="button" class="btn btn-light" data-bs-dismiss="modal">Отмена</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Подвал -->
+  <footer class="mv-footer pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="mv-brand-mark"><i class="bi bi-compass"></i></span>
+            <h5 class="fw-bold mb-0">Meridian Visa</h5>
+          </div>
+          <p class="small mb-3">
+            Независимый визовый центр и миграционное агентство полного цикла. Работаем с туристическими, деловыми, учебными визами и программами ВНЖ с 2014 года.
+          </p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="fw-bold mb-3">Разделы</h6>
+          <ul class="list-unstyled d-grid gap-2 small">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="countries.html">Страны и визы</a></li>
+            <li><a href="documents.html">Документы</a></li>
+            <li><a href="calculator.html">Калькулятор сроков</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h6 class="fw-bold mb-3">Направления</h6>
+          <ul class="list-unstyled d-grid gap-2 small">
+            <li><a href="countries.html#schengen">Визы Шенгенской зоны</a></li>
+            <li><a href="countries.html#usa-canada">Визы в США и Канаду</a></li>
+            <li><a href="countries.html#uk">Визы в Великобританию</a></li>
+            <li><a href="countries.html#asia">Визы в ОАЭ и Японию</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h6 class="fw-bold mb-3">Контакты</h6>
+          <ul class="list-unstyled d-grid gap-2 small">
+            <li><i class="bi bi-geo-alt me-2 text-warning"></i>Москва, ул. Тверская-Ямская, 24, оф. 408</li>
+            <li><i class="bi bi-telephone me-2 text-warning"></i><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+            <li><i class="bi bi-envelope me-2 text-warning"></i><a href="mailto:info@meridian-visa.ru">info@meridian-visa.ru</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="mv-footer-divider">
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small pt-2">
+        <span>© 2026 Meridian Visa Center. Все права защищены.</span>
+        <span>Учебный проект · HTML5 + Bootstrap 5</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
